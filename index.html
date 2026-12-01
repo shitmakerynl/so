@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Деревня Ивангай</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<style>
+body{margin:0;background:#021a02 url(img/leaf.png);color:#39ff14;font-family:"Comic Sans MS","Comic Neue",cursive;font-weight:bold;text-align:center}
+main{max-width:800px;margin:0 auto;padding:12px;background:rgba(0,20,0,.88);border:6px ridge #39ff14;border-top:0}
+img{max-width:100%;height:auto}
+h1{font-size:clamp(26px,6vw,44px);margin:14px 0 4px;text-shadow:2px 2px 0 #000}
+.small{font-size:18px;margin-top:0;animation:blink 1.2s steps(2,start) infinite}
+.box{border:4px outset #39ff14;margin:18px 0;padding:10px}
+figure{margin:18px 0} figure img{border:4px ridge #39ff14;box-sizing:border-box} figcaption{font-size:22px}
+.zoo img{margin:4px;vertical-align:bottom}
+button{background:#000;color:#39ff14;border:3px outset #39ff14;font:inherit;margin:4px;padding:6px 12px;cursor:pointer}
+audio{display:block;margin:8px auto;max-width:100%}
+.empty{border:4px dashed #39ff14;padding:70px 10px}
+.fly{position:fixed;width:40px;opacity:.75;pointer-events:none;z-index:9;animation:fly linear infinite}
+@keyframes fly{25%{transform:translate(7vw,-9vh) rotate(18deg)}50%{transform:translate(-3vw,-15vh) rotate(-14deg)}75%{transform:translate(-8vw,6vh) rotate(10deg)}}
+@keyframes blink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.fly,.small{animation:none}}
+</style>
+</head>
+<body>
+<img class="fly" src="img/butterfly.png" alt="" style="left:3vw;top:15vh;animation-duration:13s;animation-delay:-6s"><img class="fly" src="img/butterfly.png" alt="" style="left:88vw;top:25vh;animation-duration:17s;animation-delay:-9s"><img class="fly" src="img/butterfly.png" alt="" style="left:10vw;top:65vh;animation-duration:19s;animation-delay:-11s"><img class="fly" src="img/butterfly.png" alt="" style="left:80vw;top:75vh;animation-duration:15s;animation-delay:-10s"><img class="fly" src="img/butterfly.png" alt="" style="left:45vw;top:8vh;animation-duration:23s;animation-delay:-15s"><img class="fly" src="img/butterfly.png" alt="" style="left:92vw;top:55vh;animation-duration:21s;animation-delay:-15s"><img class="fly" src="img/butterfly.png" alt="" style="left:2vw;top:40vh;animation-duration:16s;animation-delay:-14s"><img class="fly" src="img/butterfly.png" alt="" style="left:60vw;top:88vh;animation-duration:18s;animation-delay:-16s">
+<main>
+<img src="img/cover.png" width="800" alt="Добро пожаловать в село Ивангей">
+<h1>витаемо в деревні ивангай!</h1>
+<p class="small">make ivangay great again</p>
+<marquee>★ ★ ★ витаемо в деревні ивангай! ★ ★ ★</marquee>
+<section class="box">
+<div><img src="img/radio.png" width="110" alt="радио"></div>
+<div>Радио деревни (жми на станцию)</div>
+<button type="button" onclick="play('https://rusradio.hostingradio.ru/rusradio128.mp3')">Русское Радио</button><button type="button" onclick="play('https://dorognoe.hostingradio.ru:8000/dorognoe')">Дорожное Радио</button><button type="button" onclick="play('https://radiorecord.hostingradio.ru/rr_main96.aacp')">Record</button>
+<audio id="player" controls preload="none" src="https://rusradio.hostingradio.ru/rusradio128.mp3"></audio>
+</section>
+<section class="box">
+<img src="img/clock.png" width="150" alt="настенные часы">
+<div id="time" style="font-size:28px"></div>
+<img src="img/ruler.png" width="110" alt="дециметр">
+<div>дециметр</div>
+</section>
+<figure><img src="img/admin_house.png" alt="здание администрации"><figcaption>здание администрации</figcaption></figure>
+<figure><img src="img/admin.png" alt="администратор"><figcaption>администратор</figcaption></figure>
+<figure><div class="empty">тут будет фото</div><figcaption>наша гордость</figcaption></figure>
+<section class="box zoo">
+<div><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"></div>
+<div><img src="img/elephant.png" width="150" alt="слон"><img src="img/elephant.png" width="150" alt="слон"></div>
+<div><img src="img/cat.png" width="110" alt="кот"><img src="img/cat.png" width="110" alt="кот"><img src="img/cat.png" width="110" alt="кот"></div>
+<div><img src="img/leopard.png" width="110" alt="горный лев"><img src="img/leopard.png" width="110" alt="горный лев"><img src="img/leopard.png" width="110" alt="горный лев"><img src="img/leopard.png" width="110" alt="горный лев"></div>
+<div><img src="img/deer.png" width="150" alt="антилопа"></div>
+</section>
+<img src="img/bottom.png" width="480" alt="Урочище Ивангай">
+<footer><p>© copyright IVANGAY ® 2026-2027</p></footer>
+</main>
+<script>
+function play(u){var a=document.getElementById('player');a.src=u;a.play().catch(function(){})}
+function tick(){document.getElementById('time').textContent=new Date().toLocaleTimeString('ru-RU')}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
