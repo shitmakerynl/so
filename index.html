@@ -39,12 +39,16 @@ audio{display:block;margin:8px auto;max-width:100%}
 <section class="box">
 <img src="img/clock.png" width="150" alt="настенные часы">
 <div id="time" style="font-size:28px"></div>
-<img src="img/ruler.png" width="110" alt="дециметр">
-<div>дециметр</div>
+<hr>
+<img src="img/pager.png" width="130" alt="дозиметр">
+<div>Дозиметр деревни</div>
+<div id="dose" style="font-size:28px">нажми кнопку</div>
+<button type="button" id="measure" onclick="measure()">Измерить</button>
+<div style="font-size:14px">шуточный: настоящую радиацию не измеряет</div>
 </section>
 <figure><img src="img/admin_house.png" alt="здание администрации"><figcaption>здание администрации</figcaption></figure>
 <figure><img src="img/admin.png" alt="администратор"><figcaption>администратор</figcaption></figure>
-<figure><div class="empty">тут будет фото</div><figcaption>наша гордость</figcaption></figure>
+<figure><img src="img/pride.jpg" width="600" alt="наша гордость"><figcaption>наша гордость</figcaption></figure>
 <section class="box zoo">
 <div><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"><img src="img/mushroom.png" width="80" alt="гриб"></div>
 <div><img src="img/elephant.png" width="150" alt="слон"><img src="img/elephant.png" width="150" alt="слон"></div>
@@ -57,6 +61,8 @@ audio{display:block;margin:8px auto;max-width:100%}
 </main>
 <script>
 function play(u){var a=document.getElementById('player');a.src=u;a.play().catch(function(){})}
+function measure(){var o=document.getElementById('dose'),k=document.getElementById('measure'),n=0;k.disabled=true;
+var t=setInterval(function(){o.textContent=(0.08+Math.random()*0.12).toFixed(2)+' мкЗв/ч';if(++n>20){clearInterval(t);k.disabled=false}},100)}
 function tick(){document.getElementById('time').textContent=new Date().toLocaleTimeString('ru-RU')}
 tick();setInterval(tick,1000);
 </script>
